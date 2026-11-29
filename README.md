@@ -21,3 +21,7 @@ The patched file was extracted from the rebuilt ISO and compared with the source
 
 Upstream: https://github.com/proxmox/pve-installer  
 Licensing and attribution: see `debian/copyright` and the notices in the source files.
+
+## Reported hardware test
+
+A user attempted installation and reported failure: the selected target appeared as `/dev/sda` but went offline during writes; `/dev/sda3` reported I/O errors and LVM initialization failed. USB descriptor errors `-110` and `-71` appeared around the failure. The photographs do not establish that the USB device reporting those descriptor errors was the target or identify the underlying cause. Installation onto USB is therefore **not verified**. The attempt may have erased or repartitioned the target. Troubleshoot the drive, connection, port and controller before retrying; do not use this image on a disk containing needed data.
