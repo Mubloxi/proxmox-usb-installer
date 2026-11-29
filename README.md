@@ -1,4 +1,4 @@
-# Proxmox VE USB Target Installer (Experimental)
+# Proxmox USB Edition (Experimental)
 
 An independently modified Proxmox VE 9.2-1 installer intended to show a separate installation target that has an ISO9660 signature. This project is not affiliated with or endorsed by Proxmox.
 
@@ -44,3 +44,5 @@ Donations (verify the network and address before sending):
 ## Write reduction investigation
 
 The current ISO does not implement an hourly log buffer or a faster installation. Simply setting journald `SyncIntervalSec=1h` does not keep all writes in RAM, and other services and containers can write independently. A RAM-backed journal loses unsaved logs on power loss; an hourly export needs careful testing of rotation, reboot recovery, disk-full behavior, and duplicate or missing records. Container and VM disks contain user data and must not be treated as disposable cache. Benchmark the installer's phases on actual USB hardware before choosing a speed optimization.
+
+An optional one-hour journal sync configuration is available in `contrib/usb-edition/`; it does not buffer all writes in RAM and is not included in the existing ISO.
