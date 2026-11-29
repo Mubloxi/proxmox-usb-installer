@@ -6,8 +6,8 @@ An independently modified Proxmox VE 9.2-1 installer intended to show a separate
 
 Download the ISO from the repository's Releases page. Write it to a USB drive using Rufus in DD mode, then boot it and choose a **separate** target drive. Installation erases the selected target; verify its identity and size carefully.
 
-ISO: `proxmox-usb-edition-performance.iso`  
-SHA-256: `fc1c9a8647206fc586e6caf65efb32aee61d9a156abd3f8cfe5aad6477784ad8`
+ISO: `proxmox-usb-edition-branded.iso`  
+SHA-256: `6b74cf6a562277f3fa495eb609b9c83970081705e22a6a519b9519cb6565da5b`
 
 ## What changed
 
@@ -53,7 +53,7 @@ The current source enables `dpkg --force-unsafe-io` during package unpacking and
 
 ## Root filesystem write reduction (source)
 
-New PVE installations using ext4 get `noatime` on the root filesystem to avoid access-time updates on reads. Some applications rely on access times; this changes those semantics. It does not prevent other disk writes. This source change is not in the existing performance preview ISO. On a user's existing host, `/tmp` was already RAM-backed; no smaller tmpfs was added.
+New PVE installations using ext4 get `noatime` on the root filesystem to avoid access-time updates on reads. Some applications rely on access times; this changes those semantics. It does not prevent other disk writes. This change is included in the branded preview ISO; the previous performance preview ISO does not include it. On a user's existing host, `/tmp` was already RAM-backed; no smaller tmpfs was added.
 
 ## Branding in the next image
 
