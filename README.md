@@ -6,8 +6,8 @@ An independently modified Proxmox VE 9.2-1 installer intended to show a separate
 
 Download the ISO from the repository's Releases page. Write it to a USB drive using Rufus in DD mode, then boot it and choose a **separate** target drive. Installation erases the selected target; verify its identity and size carefully.
 
-ISO: `proxmox-ve-9.2-usb-target-experimental.iso`  
-SHA-256: `99a8f729275a10f671447ecff4c9853180146e3670c01272c3a8bb65e7469c82`
+ISO: `proxmox-usb-edition-performance.iso`  
+SHA-256: `fc1c9a8647206fc586e6caf65efb32aee61d9a156abd3f8cfe5aad6477784ad8`
 
 ## What changed
 
@@ -49,4 +49,4 @@ An optional one-hour journal sync configuration is available in `contrib/usb-edi
 
 ## Installer performance changes in source
 
-The current source enables `dpkg --force-unsafe-io` during package unpacking and configuration for all installer targets. This can reduce synchronization overhead, but power loss or a crash during installation can corrupt files or leave packages in an inconsistent state. A newly installed system also receives `SyncIntervalSec=1h` for systemd-journald: this is not an hourly RAM buffer and does not stop other services, guests or journal writes. Existing installations are not changed. The performance changes have not been benchmarked or boot-tested and are not in the previously published ISO.
+The current source enables `dpkg --force-unsafe-io` during package unpacking and configuration for all installer targets. This can reduce synchronization overhead, but power loss or a crash during installation can corrupt files or leave packages in an inconsistent state. A newly installed system also receives `SyncIntervalSec=1h` for systemd-journald: this is not an hourly RAM buffer and does not stop other services, guests or journal writes. Existing installations are not changed. The performance changes are in the performance preview ISO. They have not been benchmarked or boot-tested; the earlier ISO does not include them.
