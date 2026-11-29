@@ -1488,8 +1488,9 @@ _EOD
         my $pkg_count = 0;
         while (<${proxmox_pkgdir}/*.deb>) { $pkg_count++ }
 
-        # btrfs/dpkg is extremely slow without --force-unsafe-io
-        my $dpkg_opts = $use_btrfs ? "--force-unsafe-io" : "";
+        # USB Edition: reduce dpkg synchronization during package installation.
+        # Power loss during installation can corrupt unpacked packages.
+        my $dpkg_opts = "--force-unsafe-io";
 
         $count = 0;
         while (<${proxmox_pkgdir}/*.deb>) {
@@ -1745,6 +1746,11 @@ _EOD
         unlink "$targetdir/usr/sbin/policy-rc.d";
 
         diversion_remove($targetdir, "/sbin/start-stop-daemon");
+
+        # Delay non-critical journal synchronization; this does not prevent all writes.
+        my $journal_dir = "$targetdir/etc/systemd/journald.conf.d";
+        mkdir($journal_dir) || -d $journal_dir || die "cannot create $journal_dir: $!\n";
+        file_write_all("$journal_dir/90-usb-edition.conf", "[Journal]\nSyncIntervalSec=1h\n");
 
         setup_root_password($targetdir);
 

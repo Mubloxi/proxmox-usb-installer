@@ -46,3 +46,7 @@ Donations (verify the network and address before sending):
 The current ISO does not implement an hourly log buffer or a faster installation. Simply setting journald `SyncIntervalSec=1h` does not keep all writes in RAM, and other services and containers can write independently. A RAM-backed journal loses unsaved logs on power loss; an hourly export needs careful testing of rotation, reboot recovery, disk-full behavior, and duplicate or missing records. Container and VM disks contain user data and must not be treated as disposable cache. Benchmark the installer's phases on actual USB hardware before choosing a speed optimization.
 
 An optional one-hour journal sync configuration is available in `contrib/usb-edition/`; it does not buffer all writes in RAM and is not included in the existing ISO.
+
+## Installer performance changes in source
+
+The current source enables `dpkg --force-unsafe-io` during package unpacking and configuration for all installer targets. This can reduce synchronization overhead, but power loss or a crash during installation can corrupt files or leave packages in an inconsistent state. A newly installed system also receives `SyncIntervalSec=1h` for systemd-journald: this is not an hourly RAM buffer and does not stop other services, guests or journal writes. Existing installations are not changed. The performance changes have not been benchmarked or boot-tested and are not in the previously published ISO.
