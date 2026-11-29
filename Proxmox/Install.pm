@@ -1754,6 +1754,27 @@ _EOD
         mkdir($journal_dir) || -d $journal_dir || die "cannot create $journal_dir: $!\n";
         file_write_all("$journal_dir/90-usb-edition.conf", "[Journal]\nSyncIntervalSec=1h\n");
 
+        if ($iso_env->{product} eq 'pve') {
+            # Package updates may replace these cosmetic labels.
+            my $page = "$targetdir/usr/share/pve-manager/index.html.tpl";
+            if (-f $page) {
+                my $html = file_read_all($page);
+                if ($html =~ s/ - Proxmox Virtual Environment<\/title>/ - Proxmox USB<\/title>/) {
+                    file_write_all($page, $html);
+                } else {
+                    warn "USB Edition: web page title not found; leaving template unchanged\n";
+                }
+            }
+            my $jsfile = "$targetdir/usr/share/pve-manager/js/pvemanagerlib.js";
+            if (-f $jsfile) {
+                my $js = file_read_all($jsfile);
+                my $login = $js =~ s/Proxmox VE Login/Proxmox USB Login/;
+                my $header = $js =~ s/html: 'Virtual Environment'/html: 'USB Edition'/;
+                file_write_all($jsfile, $js) if $login || $header;
+                warn "USB Edition: some web interface labels not found\n" if !$login || !$header;
+            }
+        }
+
         setup_root_password($targetdir);
 
         # set root ssh keys
