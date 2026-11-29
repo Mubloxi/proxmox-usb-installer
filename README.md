@@ -50,3 +50,7 @@ An optional one-hour journal sync configuration is available in `contrib/usb-edi
 ## Installer performance changes in source
 
 The current source enables `dpkg --force-unsafe-io` during package unpacking and configuration for all installer targets. This can reduce synchronization overhead, but power loss or a crash during installation can corrupt files or leave packages in an inconsistent state. A newly installed system also receives `SyncIntervalSec=1h` for systemd-journald: this is not an hourly RAM buffer and does not stop other services, guests or journal writes. Existing installations are not changed. The performance changes are in the performance preview ISO. They have not been benchmarked or boot-tested; the earlier ISO does not include them.
+
+## Root filesystem write reduction (source)
+
+New PVE installations using ext4 get `noatime` on the root filesystem to avoid access-time updates on reads. Some applications rely on access times; this changes those semantics. It does not prevent other disk writes. This source change is not in the existing performance preview ISO. On a user's existing host, `/tmp` was already RAM-backed; no smaller tmpfs was added.

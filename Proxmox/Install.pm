@@ -1405,6 +1405,8 @@ sub extract_data {
             $fstab .= "UUID=$fsuuid / btrfs $mountopts 0 1\n";
         } else {
             my $root_mountopt = $fssetup->{$filesys}->{root_mountopt} || 'defaults';
+            # Avoid access-time writes on USB Edition PVE ext4 roots.
+            $root_mountopt .= ',noatime' if $iso_env->{product} eq 'pve' && $filesys eq 'ext4';
             $fstab .= "$rootdev / $filesys ${root_mountopt} 0 1\n";
         }
 
