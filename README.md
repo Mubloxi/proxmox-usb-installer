@@ -17,7 +17,7 @@ The code is in `Proxmox/Sys/Block.pm`; additional detail is in `USB-TARGET-INVES
 
 ## Verification status
 
-The patched file was extracted from the rebuilt ISO and compared with the source. BIOS and UEFI boot entries were inspected, and simulated tests checked physical disk, partition, unknown and loop-device identification. No boot, completed installation, or physical USB test has been verified by the author of this build. This is experimental software: keep backups, verify the target drive, and do not rely on it to protect every boot-media configuration.
+The patched file was extracted from the rebuilt ISO and compared with the source. BIOS and UEFI boot entries were inspected, and simulated tests checked physical disk, partition, unknown and loop-device identification. A user booted the image and attempted a physical USB installation, but the installation failed as described below. No successful installation has been verified. This is experimental software: keep backups, verify the target drive, and do not rely on it to protect every boot-media configuration.
 
 Upstream: https://github.com/proxmox/pve-installer  
 Licensing and attribution: see `debian/copyright` and the notices in the source files.
