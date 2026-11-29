@@ -25,3 +25,22 @@ Licensing and attribution: see `debian/copyright` and the notices in the source 
 ## Reported hardware test
 
 A user attempted installation and reported failure: the selected target appeared as `/dev/sda` but went offline during writes; `/dev/sda3` reported I/O errors and LVM initialization failed. USB descriptor errors `-110` and `-71` appeared around the failure. The photographs do not establish that the USB device reporting those descriptor errors was the target or identify the underlying cause. Installation onto USB is therefore **not verified**. The attempt may have erased or repartitioned the target. Troubleshoot the drive, connection, port and controller before retrying; do not use this image on a disk containing needed data.
+
+## Physical installation update
+
+A user reports that a different USB stick completed installation in about four hours and booted to the Proxmox web UI. The earlier Philips-stick attempts failed with USB disconnect/write errors. Installation time and durability have not been benchmarked, and results may vary by hardware.
+
+## Proxmox USB Edition
+
+Independent experimental project by [Mubloxi](https://github.com/Mubloxi). Discord: `mubloxi`.
+
+Donations (verify the network and address before sending):
+
+- Bitcoin: `bc1q56znh3ptafknppu9q0zqg02kfry4lmwwf5t83y`
+- Solana: `8wSrr5mesxqjLpcHkfA8d7nMJihumsrTT2BDtoS25AD78wSrr5mesxqjLpcHkfA8d7nMJihumsrTT2BDtoS25AD7` (as supplied; confirmation needed before use)
+- XRP: `rw9wLrxHnaQi91MJCAx4B5BbnqFaCCXXvn` (check whether the destination requires a tag)
+- USDT on BNB Smart Chain (BEP20): `0x7FCBF41CF35259b466a7516Ec0ED32adAC9fF40f`
+
+## Write reduction investigation
+
+The current ISO does not implement an hourly log buffer or a faster installation. Simply setting journald `SyncIntervalSec=1h` does not keep all writes in RAM, and other services and containers can write independently. A RAM-backed journal loses unsaved logs on power loss; an hourly export needs careful testing of rotation, reboot recovery, disk-full behavior, and duplicate or missing records. Container and VM disks contain user data and must not be treated as disposable cache. Benchmark the installer's phases on actual USB hardware before choosing a speed optimization.
