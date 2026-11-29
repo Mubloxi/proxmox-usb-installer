@@ -37,7 +37,7 @@ Independent experimental project by [Mubloxi](https://github.com/Mubloxi). Disco
 Donations (verify the network and address before sending):
 
 - Bitcoin: `bc1q56znh3ptafknppu9q0zqg02kfry4lmwwf5t83y`
-- Solana: `8wSrr5mesxqjLpcHkfA8d7nMJihumsrTT2BDtoS25AD78wSrr5mesxqjLpcHkfA8d7nMJihumsrTT2BDtoS25AD7` (as supplied; confirmation needed before use)
+- Solana: address pending confirmation.
 - XRP: `rw9wLrxHnaQi91MJCAx4B5BbnqFaCCXXvn` (check whether the destination requires a tag)
 - USDT on BNB Smart Chain (BEP20): `0x7FCBF41CF35259b466a7516Ec0ED32adAC9fF40f`
 
