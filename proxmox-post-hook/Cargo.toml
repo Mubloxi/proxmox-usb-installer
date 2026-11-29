@@ -1,0 +1,20 @@
+[package]
+name = "proxmox-post-hook"
+version.workspace = true
+edition.workspace = true
+authors = [
+    "Christoph Heiss <c.heiss@proxmox.com>",
+    "Proxmox Support Team <support@proxmox.com>",
+]
+license = "AGPL-3"
+exclude = [ "build", "debian" ]
+homepage = "https://www.proxmox.com"
+
+[dependencies]
+anyhow.workspace = true
+proxmox-installer-common = { workspace = true, features = ["http"] }
+proxmox-network-types.workspace = true
+proxmox-installer-types.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+toml.workspace = true

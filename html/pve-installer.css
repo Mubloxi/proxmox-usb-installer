@@ -1,0 +1,9 @@
+
+.htext { 
+    font-size: 150%;
+    color: #e57000;
+}
+
+.noresize { 
+  resize: none;
+}

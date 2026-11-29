@@ -1,0 +1,29 @@
+pub mod disk_checks;
+pub mod dmi;
+pub mod options;
+pub mod setup;
+
+#[cfg(feature = "http")]
+pub mod http;
+
+#[cfg(feature = "cli")]
+pub mod cli;
+
+pub mod net {
+    /// As dictated by the `pve-iface` schema.
+    pub const MIN_IFNAME_LEN: usize = 2;
+    /// Maximum length of the (primary) name of a network interface.
+    /// IFNAMSIZ - 1 to account for NUL byte
+    pub const MAX_IFNAME_LEN: usize = 15;
+}
+
+pub const RUNTIME_DIR: &str = "/run/proxmox-installer";
+
+/// Name of the executable for the first-boot hook.
+pub const FIRST_BOOT_EXEC_NAME: &str = "proxmox-first-boot";
+
+/// Maximum file size for the first-boot hook executable.
+pub const FIRST_BOOT_EXEC_MAX_SIZE: usize = 1024 * 1024; // 1 MiB
+
+/// Minimum length for the root password
+pub const ROOT_PASSWORD_MIN_LENGTH: usize = 8;

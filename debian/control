@@ -1,0 +1,88 @@
+Source: proxmox-installer
+Section: perl
+Priority: optional
+Maintainer: Proxmox Support Team <support@proxmox.com>
+Build-Depends: cargo:native,
+               debhelper-compat (= 12),
+               geoip-bin <!nocheck>,
+               iproute2,
+               iso-codes,
+               libglib2.0-0t64 (>= 2.75.3~~),
+               libgtk3-perl,
+               libpve-common-perl,
+               librsvg2-bin,
+               librust-anyhow-1-dev,
+               librust-cursive-0.21+crossterm-backend-dev,
+               librust-flate2-1.1-dev,
+               librust-glob-0.3-dev,
+               librust-hex-0.4-dev,
+               librust-native-tls-dev,
+               librust-pico-args-0.5-dev,
+               librust-pretty-assertions-1.4-dev,
+               librust-proxmox-installer-types-0.3+legacy-dev (>= 0.3.1-~~),
+               librust-proxmox-network-types-1-dev (>= 1.2-~~),
+               librust-proxmox-sys+crypt-dev,
+               librust-regex-1+default-dev (>= 1.7~~),
+               librust-rustls-0.23-dev,
+               librust-rustls-native-certs-dev,
+               librust-serde-1+default-dev,
+               librust-serde-json-1+default-dev,
+               librust-serde-plain-1+default-dev,
+               librust-sha2-0.10-dev,
+               librust-tempfile-3-dev,
+               librust-toml-0.8-dev,
+               librust-ureq-3-dev,
+               librust-zstd-0.13-dev,
+               libtest-mockmodule-perl,
+               patchelf,
+               perl,
+               rustc:native,
+               shellcheck,
+               tzdata,
+Standards-Version: 4.5.1
+Homepage: https://www.proxmox.com
+
+Package: proxmox-installer
+Architecture: any
+Depends: chrony,
+         e2fsprogs,
+         geoip-bin,
+         iproute2,
+         libgtk3-perl,
+         libgtk3-webkit2-perl,
+         libjson-perl,
+         ndisc6,
+         proxmox-kernel-helper,
+         rdnssd,
+         squashfs-tools,
+         util-linux-extra,
+         ${misc:Depends},
+         ${perl:Depends},
+         ${shlibs:Depends},
+Breaks: pbs-installer (<< 7~), pve-installer (<< 7~),
+Replaces: pbs-installer (<< 7~), pve-installer (<< 7~),
+Description: Installer for Proxmox Projects
+ This package contains the graphical installer for:
+  * Proxmox VE
+  * Proxmox Mail Gateway
+  * Proxmox Backup Server
+  * Proxmox Datacenter Manager
+
+Package: proxmox-auto-install-assistant
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends},
+Recommends: xorriso,
+Description: Assistant to help with automated installations
+ Provides a helper that can assist with creating an answer file for a automated
+ installation of a Proxmox project, and preparing a official ISO image to use
+ this answer file.
+
+Package: proxmox-first-boot
+Architecture: any
+Depends: ${misc:Depends}, ${perl:Depends},
+Description: Services that run on the first system boot for additional setup
+ Provides services that run on the first boot of an installation. Currently:
+ a hook for an auto-installer-supplied script that runs in one of three boot
+ phases, and a one-shot subscription activator that picks up a subscription
+ key staged by the installer and forwards it to the per-product activation
+ CLI once the network is online.

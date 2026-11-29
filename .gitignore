@@ -1,0 +1,11 @@
+/*.buildinfo
+/*.changes
+/*.deb
+/build/
+/cd-info.test
+/proxmox-installer-[0-9]*/
+/target/
+/test*.img
+/testdir/
+Cargo.lock
+locale-info.json

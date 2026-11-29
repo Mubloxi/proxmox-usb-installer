@@ -1,0 +1,42 @@
+[package]
+name = "proxmox-installer-common"
+version.workspace = true
+edition.workspace = true
+authors = [ "Aaron Lauterer <a.lauterer@proxmox.com>" ]
+license = "AGPL-3"
+exclude = [ "build", "debian" ]
+homepage = "https://www.proxmox.com"
+
+[dependencies]
+anyhow.workspace = true
+regex.workspace = true
+serde = { workspace = true, features = [ "derive" ] }
+serde_json.workspace = true
+serde_plain.workspace = true
+proxmox-network-types.workspace = true
+proxmox-installer-types.workspace = true
+
+# `http` feature
+hex = { version = "0.4", optional = true }
+native-tls = { version = "0.2", optional = true }
+rustls = { version = "0.23", optional = true }
+rustls-native-certs = { version = "0.6", optional = true }
+sha2 = { version = "0.10", optional = true }
+ureq = { version = "3", features = [ "platform-verifier"  ], optional = true }
+
+# `cli` feature
+pico-args = { workspace = true, optional = true }
+
+[features]
+http = [
+    "dep:hex",
+    "dep:native-tls",
+    "dep:rustls",
+    "dep:rustls-native-certs",
+    "dep:sha2",
+    "dep:ureq"
+]
+cli = [ "dep:pico-args" ]
+
+[dev-dependencies]
+pretty_assertions = "1.4"

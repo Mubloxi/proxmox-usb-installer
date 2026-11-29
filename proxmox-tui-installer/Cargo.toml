@@ -1,0 +1,17 @@
+[package]
+name = "proxmox-tui-installer"
+version.workspace = true
+edition.workspace = true
+authors = [ "Christoph Heiss <c.heiss@proxmox.com>" ]
+license = "AGPL-3"
+exclude = [ "build", "debian" ]
+homepage = "https://www.proxmox.com"
+
+[dependencies]
+proxmox-installer-common.workspace = true
+proxmox-network-types.workspace = true
+proxmox-installer-types.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+
+cursive = { version = "0.21", default-features = false, features = ["crossterm-backend"] }
