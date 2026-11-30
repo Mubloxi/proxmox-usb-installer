@@ -6,8 +6,8 @@ An independently modified Proxmox VE 9.2-1 installer intended to show a separate
 
 Download the ISO from the repository's Releases page. Write it to a USB drive using Rufus in DD mode, then boot it and choose a **separate** target drive. Installation erases the selected target; verify its identity and size carefully.
 
-ISO: `proxmox-usb-edition-branded.iso`  
-SHA-256: `6b74cf6a562277f3fa495eb609b9c83970081705e22a6a519b9519cb6565da5b`
+ISO: `proxmox-usb-edition-9.2-brandfix.iso`  
+SHA-256: `7ab424d295f30b625590b350186dc418f43c0e9c50801d5f269dd467c31c982b`
 
 ## What changed
 
