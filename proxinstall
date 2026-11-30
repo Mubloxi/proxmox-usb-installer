@@ -151,6 +151,14 @@ sub create_main_window {
 
     $vbox->pack_start($image, 0, 0, 0);
 
+    if ($iso_env->{product} eq 'pve') {
+        my $release = $iso_env->{iso}->{release} // '';
+        my $edition_label = Gtk3::Label->new("Proxmox VE $release USB Edition");
+        $edition_label->set_margin_top(6);
+        $edition_label->set_margin_bottom(6);
+        $vbox->pack_start($edition_label, 0, 0, 0);
+    }
+
     my $hbox = Gtk3::Box->new('horizontal', 0);
     $vbox->pack_start($hbox, 1, 1, 0);
 
