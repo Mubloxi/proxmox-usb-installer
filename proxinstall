@@ -153,9 +153,15 @@ sub create_main_window {
 
     if ($iso_env->{product} eq 'pve') {
         my $release = $iso_env->{iso}->{release} // '';
-        my $edition_label = Gtk3::Label->new("Proxmox VE $release USB Edition");
-        $edition_label->set_margin_top(6);
-        $edition_label->set_margin_bottom(6);
+        my $edition_label = Gtk3::Label->new("PROXMOX USB EDITION  |  VE $release");
+        $edition_label->set_hexpand(1);
+        $edition_label->set_halign('fill');
+        $edition_label->set_size_request(-1, 48);
+        my $edition_style = Gtk3::CssProvider->new();
+        my $edition_css = "label { background-color: #292929; color: #ffffff; "
+            . "font-size: 24px; font-weight: bold; padding: 6px 12px; }";
+        $edition_style->load_from_data([map ord, split //, $edition_css]);
+        $edition_label->get_style_context()->add_provider($edition_style, 600);
         $vbox->pack_start($edition_label, 0, 0, 0);
     }
 

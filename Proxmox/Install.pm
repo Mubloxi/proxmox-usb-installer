@@ -1759,7 +1759,7 @@ _EOD
             my $page = "$targetdir/usr/share/pve-manager/index.html.tpl";
             if (-f $page) {
                 my $html = file_read_all($page);
-                if ($html =~ s/ - Proxmox Virtual Environment<\/title>/ - Proxmox USB<\/title>/) {
+                if ($html =~ s/ - Proxmox Virtual Environment<\/title>/ - Proxmox USB Edition<\/title>/) {
                     file_write_all($page, $html);
                 } else {
                     warn "USB Edition: web page title not found; leaving template unchanged\n";
@@ -1768,8 +1768,8 @@ _EOD
             my $jsfile = "$targetdir/usr/share/pve-manager/js/pvemanagerlib.js";
             if (-f $jsfile) {
                 my $js = file_read_all($jsfile);
-                my $login = $js =~ s/Proxmox VE Login/Proxmox USB Login/;
-                my $header = $js =~ s/html: 'Virtual Environment'/html: 'USB Edition'/;
+                my $login = $js =~ s/Proxmox VE Login/Proxmox USB Edition Login/;
+                my $header = $js =~ s/html: 'Virtual Environment'/html: 'USB EDITION'/;
                 file_write_all($jsfile, $js) if $login || $header;
                 warn "USB Edition: some web interface labels not found\n" if !$login || !$header;
             }

@@ -6,8 +6,8 @@ An independently modified Proxmox VE 9.2-1 installer intended to show a separate
 
 Download the ISO from the repository's Releases page. Write it to a USB drive using Rufus in DD mode, then boot it and choose a **separate** target drive. Installation erases the selected target; verify its identity and size carefully.
 
-ISO: `proxmox-usb-edition-9.2-graphical-fix.iso`  
-SHA-256: `b56769b5200bbfd15e67b7494e6e691284b52d58f540c27d7c1509efabe71085`
+ISO: `proxmox-ve-9.2-usb-edition.iso`  
+SHA-256: `7a7051b74d9fffbc37742b36c020aa41a3522d4c443b4a71e37b226bb878c221`
 
 ## What changed
 
@@ -66,3 +66,9 @@ The graphical installer also displays a visible `Proxmox VE 9.2 USB Edition` lab
 ## VM boot verification
 
 On server-1, the `v9.2-usb-graphical-fix-1` ISO was booted in a disposable BIOS VM with a disconnected virtual NIC and a blank virtual disk. The boot menu showed USB Edition, the graphical installer displayed its edition label, and the terminal installer showed its USB title. Both installer modes reached the license screen. The original Proxmox banner and boot background remain visible. Nested hardware virtualization was unavailable in the test VM and produced an installer warning. No installation was performed, and UEFI boot, installed web branding, physical USB installation and performance remain unverified for this build.
+
+## More visible branding preview
+
+The graphical installer has a large USB Edition strip beneath the original Proxmox banner; the boot theme and terminal installer also show the edition name. The installed web interface is configured to use stronger labels; those changes can be overwritten by package updates.
+
+The ISO was verified by checksum and booted in a BIOS VM on server-1. The boot menu and both installer interfaces were visually checked. The VM showed a nested-virtualization warning; no installation was performed. UEFI boot, the installed web interface, physical USB installation and speed are not verified for this new build. The original upstream Proxmox logo and license notices remain.

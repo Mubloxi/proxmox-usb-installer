@@ -14,7 +14,7 @@ our @EXPORT = qw(is_test_mode);
 
 my $product_cfg = {
     pve => {
-        fullname => 'Proxmox USB',
+        fullname => 'Proxmox VE USB Edition',
         port => '8006',
         enable_btrfs => JSON::true,
         bridged_network => JSON::true,
