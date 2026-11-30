@@ -6,8 +6,8 @@ An independently modified Proxmox VE 9.2-1 installer intended to show a separate
 
 Download the ISO from the repository's Releases page. Write it to a USB drive using Rufus in DD mode, then boot it and choose a **separate** target drive. Installation erases the selected target; verify its identity and size carefully.
 
-ISO: `proxmox-usb-edition-brandfix.iso`  
-SHA-256: `7ab424d295f30b625590b350186dc418f43c0e9c50801d5f269dd467c31c982b`
+ISO: `proxmox-usb-edition-9.2-graphical-fix.iso`  
+SHA-256: `b56769b5200bbfd15e67b7494e6e691284b52d58f540c27d7c1509efabe71085`
 
 ## What changed
 
@@ -61,4 +61,4 @@ The installer displays **Proxmox USB**, and new installations attempt to label t
 
 The branding-correction preview changes the ISO boot-menu labels and `PRODUCTLONG` metadata to “Proxmox VE 9.2 USB Edition.” Its 9.2-specific boot-menu inputs are under `contrib/usb-edition/`; preserve `PRODUCT`, `ISONAME`, release values, boot parameters and boot metadata when rebuilding. The menu text change is cosmetic and the preview remains untested on hardware.
 
-The graphical installer also displays a visible `Proxmox VE 9.2 USB Edition` label below its original Proxmox banner. The original boot menu and graphical banner omissions were reported by a user; source changes and boot menu correction are in progress. The original Proxmox branding is still present and upstream project identity is retained.
+The graphical installer also displays a visible `Proxmox VE 9.2 USB Edition` label below its original Proxmox banner. The original boot menu and graphical banner omissions were reported by a user; the corrected ISO contains both source changes. The original Proxmox branding is still present and upstream project identity is retained.
