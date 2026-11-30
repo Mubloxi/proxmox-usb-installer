@@ -58,3 +58,5 @@ New PVE installations using ext4 get `noatime` on the root filesystem to avoid a
 ## Branding in the next image
 
 The installer displays **Proxmox USB**, and new installations attempt to label the web browser tab, login dialog, and header as Proxmox USB / USB Edition. The modification is cosmetic and independent of Proxmox; package upgrades can overwrite the labels. New ext4 PVE roots use `noatime`. The earlier performance preview ISO does not contain these changes.
+
+The branding-correction preview changes the ISO boot-menu labels and `PRODUCTLONG` metadata to “Proxmox VE 9.2 USB Edition.” Its 9.2-specific boot-menu inputs are under `contrib/usb-edition/`; preserve `PRODUCT`, `ISONAME`, release values, boot parameters and boot metadata when rebuilding. The menu text change is cosmetic and the preview remains untested on hardware.
