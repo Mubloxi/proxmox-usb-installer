@@ -62,3 +62,7 @@ The installer displays **Proxmox USB**, and new installations attempt to label t
 The branding-correction preview changes the ISO boot-menu labels and `PRODUCTLONG` metadata to “Proxmox VE 9.2 USB Edition.” Its 9.2-specific boot-menu inputs are under `contrib/usb-edition/`; preserve `PRODUCT`, `ISONAME`, release values, boot parameters and boot metadata when rebuilding. The menu text change is cosmetic and the preview remains untested on hardware.
 
 The graphical installer also displays a visible `Proxmox VE 9.2 USB Edition` label below its original Proxmox banner. The original boot menu and graphical banner omissions were reported by a user; the corrected ISO contains both source changes. The original Proxmox branding is still present and upstream project identity is retained.
+
+## VM boot verification
+
+On server-1, the `v9.2-usb-graphical-fix-1` ISO was booted in a disposable BIOS VM with a disconnected virtual NIC and a blank virtual disk. The boot menu showed USB Edition, the graphical installer displayed its edition label, and the terminal installer showed its USB title. Both installer modes reached the license screen. The original Proxmox banner and boot background remain visible. Nested hardware virtualization was unavailable in the test VM and produced an installer warning. No installation was performed, and UEFI boot, installed web branding, physical USB installation and performance remain unverified for this build.
