@@ -256,6 +256,16 @@ ipv6_send_router_solicitation() {
 
 PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/X11R6/bin
 
+cat <<'USB_EDITION_BANNER'
+  ____  ____   _____  __ __  __  _____  __
+ |  _ \|  _ \ / _ \ \/ /|  \/  |/ _ \ \/ /
+ | |_) | |_) | | | \  / | |\/| | | | \  /
+ |  __/|  _ <| |_| /  \ | |  | | |_| /  \
+ |_|   |_| \_\\___/_/\_\|_|  |_|\___/_/\_\
+
+              U S B   E D I T I O N
+USB_EDITION_BANNER
+
 echo "Starting Proxmox installation"
 
 # ensure udev doesn't ignores our request; FIXME: not required anymore, as we use switch_root now
@@ -451,7 +461,7 @@ fi
 # just to be sure everything is on disk
 sync
 
-if [ $proxdebug -ne 0 ]; then 
+if [ $proxdebug -ne 0 ]; then
     printf "\nDebug shell after installation exited (type exit or CTRL-D to reboot)\n"
     debugsh || true
 fi

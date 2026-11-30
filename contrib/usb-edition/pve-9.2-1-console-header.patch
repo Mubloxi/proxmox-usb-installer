@@ -1,0 +1,52 @@
+--- a/Proxmox/Install.pm
++++ b/Proxmox/Install.pm
+@@ -5,6 +5,7 @@
+ 
+ use Cwd 'abs_path';
+ use Encode;
++use File::Path qw(make_path);
+ use POSIX ":sys_wait_h";
+ 
+ use Proxmox::Install::ISOEnv;
+@@ -1605,10 +1606,40 @@
+             if (-f $jsfile) {
+                 my $js = file_read_all($jsfile);
+                 my $login = $js =~ s/Proxmox VE Login/Proxmox USB Edition Login/;
+-                my $header = $js =~ s/html: 'Virtual Environment'/html: 'USB EDITION'/;
++                my $header = $js =~ s/ui\.update\('Virtual Environment ' \+ version\)/ui.update('Virtual Environment ' + version + ' USB Edition')/;
++                $js =~ s/ui\.update\('Virtual Environment'\)/ui.update('Virtual Environment USB Edition')/;
+                 file_write_all($jsfile, $js) if $login || $header;
+                 warn "USB Edition: some web interface labels not found\n" if !$login || !$header;
+             }
++        }
++
++        if ($iso_env->{product} eq 'pve') {
++            # pvebanner regenerates /etc/issue; prefix it after each generation.
++            my $hookdir = "$targetdir/etc/systemd/system/pvebanner.service.d";
++            make_path($hookdir);
++            my $hook = "$targetdir/usr/local/sbin/proxmox-usb-issue";
++            make_path("$targetdir/usr/local/sbin");
++            file_write_all($hook, <<'USB_EDITION_HOOK');
++#!/bin/sh
++set -eu
++[ -f /etc/issue ] || exit 0
++tmp=$(mktemp /etc/.issue-usb.XXXXXX)
++trap 'rm -f "$tmp"' EXIT HUP INT TERM
++cat > "$tmp" <<'USB_EDITION_BANNER'
++  ____  ____   _____  __ __  __  _____  __
++ |  _ \|  _ \ / _ \ \/ /|  \/  |/ _ \ \/ /
++ | |_) | |_) | | | \  / | |\/| | | | \  /
++ |  __/|  _ <| |_| /  \ | |  | | |_| /  \
++ |_|   |_| \_\\___/_/\_\|_|  |_|\___/_/\_\
++
++              U S B   E D I T I O N
++USB_EDITION_BANNER
++cat /etc/issue >> "$tmp"
++chmod 0644 "$tmp"
++mv -f "$tmp" /etc/issue
++USB_EDITION_HOOK
++            chmod 0755, $hook or die "cannot make $hook executable: $!\n";
++            file_write_all("$hookdir/10-usb-edition.conf", "[Service]\nExecStartPost=/usr/local/sbin/proxmox-usb-issue\n");
+         }
+ 
+         setup_root_password($targetdir);

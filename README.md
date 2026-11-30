@@ -1,5 +1,11 @@
 # Proxmox USB Edition (Experimental)
 
+## Latest console and header update
+
+The installed console banner now prefixes the standard Proxmox login message, retaining its management URL. An isolated UEFI virtual machine completed installation and displayed that banner and URL. The installer startup console also contains the banner, although its visibility throughout boot has not been verified. The web header update preserves the actual Proxmox version and appends “USB Edition”; it is a local cosmetic change and may be overwritten by a package upgrade. Cluster operation has not been tested. The version-specific ISO build uses the installer source from the 9.2-1 image; this repository also tracks newer upstream source, so these files are not byte-identical.
+
+On a physical USB installation, PVE 9.2.2 had a measured startup of about four minutes; a separate SATA-backed server measured about 1 minute 53 seconds. These different machines are not a controlled comparison and do not demonstrate an improvement. The USB system has ext4 `noatime` and journald `SyncIntervalSec=1h`, which does not keep all logs in memory.
+
 An independently modified Proxmox VE 9.2-1 installer intended to show a separate installation target that has an ISO9660 signature. This project is not affiliated with or endorsed by Proxmox.
 
 ## Download and use

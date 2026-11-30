@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+[ -f /etc/issue ] || exit 0
+tmp=$(mktemp /etc/.issue-usb.XXXXXX)
+trap 'rm -f "$tmp"' EXIT HUP INT TERM
+cat > "$tmp" <<'USB_EDITION_BANNER'
+  ____  ____   _____  __ __  __  _____  __
+ |  _ \|  _ \ / _ \ \/ /|  \/  |/ _ \ \/ /
+ | |_) | |_) | | | \  / | |\/| | | | \  /
+ |  __/|  _ <| |_| /  \ | |  | | |_| /  \
+ |_|   |_| \_\\___/_/\_\|_|  |_|\___/_/\_\
+
+              U S B   E D I T I O N
+USB_EDITION_BANNER
+cat /etc/issue >> "$tmp"
+chmod 0644 "$tmp"
+mv -f "$tmp" /etc/issue
